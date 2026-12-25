@@ -11,7 +11,7 @@ import site from '../data/site.json';
     <div class="mt-10 space-y-8">
       <section>
         <h2 class="font-display text-2xl uppercase">Verantwortliche/r</h2>
-        <p class="mt-2">{site.verantwortlich.name}, {site.verantwortlich.strasse}, {site.verantwortlich.ort}<br />E-Mail: {site.kontakt.email ? <a class="link" href={`mailto:${site.kontakt.email}`}>{site.kontakt.email}</a> : <Offen label="E-Mail-Adresse" />}</p>
+        <p class="mt-2">{site.verantwortlich.name}, {site.verantwortlich.strasse}, {site.verantwortlich.ort}<br />E-Mail: <a class="link" href={`mailto:${site.datenschutzEmail}`}>{site.datenschutzEmail}</a></p>
       </section>
       <section>
         <h2 class="font-display text-2xl uppercase">Kein Tracking, keine Cookies</h2>

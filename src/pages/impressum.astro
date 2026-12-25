@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Offen from '../components/Offen.astro';
 import { url } from '../url';
 import site from '../data/site.json';
 ---
@@ -15,7 +14,7 @@ import site from '../data/site.json';
       </section>
       <section>
         <h2 class="font-display text-2xl uppercase">Kontakt</h2>
-        <p class="mt-2">E-Mail: {site.kontakt.email ? <a class="link" href={`mailto:${site.kontakt.email}`}>{site.kontakt.email}</a> : <Offen label="E-Mail-Adresse (Pflichtangabe)" />}</p>
+        <p class="mt-2">E-Mail: <a class="link" href={`mailto:${site.verantwortlich.email}`}>{site.verantwortlich.email}</a></p>
       </section>
       <section>
         <h2 class="font-display text-2xl uppercase">Art und Zweck der Seite</h2>

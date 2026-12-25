@@ -11,7 +11,7 @@
     "person": "Petra",
     "rolle": "Gesang, Ansprechperson für Buchungen",
     "telefon": "+43 664 5150879",
-    "email": null
+    "email": "booking@blackpearl-band.at"
   },
   "links": {
     "facebook": "https://www.facebook.com/blackpearl.at/",
@@ -22,6 +22,8 @@
   "verantwortlich": {
     "name": "Petra Patricia Kurz",
     "strasse": "Kellergasse 160",
-    "ort": "2262 Grub an der March"
-  }
+    "ort": "2262 Grub an der March",
+    "email": "kontakt@blackpearl-band.at"
+  },
+  "datenschutzEmail": "datenschutz@blackpearl-band.at"
 }
