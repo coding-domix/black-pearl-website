@@ -1,0 +1,27 @@
+{
+  "name": "Black Pearl",
+  "ort": "Schletz, Niederösterreich",
+  "genres": [
+    "Rock",
+    "Blues Rock",
+    "Country Rock",
+    "Country"
+  ],
+  "kontakt": {
+    "person": "Petra",
+    "rolle": "Gesang, Ansprechperson für Buchungen",
+    "telefon": "+43 664 5150879",
+    "email": null
+  },
+  "links": {
+    "facebook": "https://www.facebook.com/blackpearl.at/",
+    "youtube": "https://www.youtube.com/@Black_Pearl_Band",
+    "instagram": "https://www.instagram.com/band_black_pearl/"
+  },
+  "bildnachweis": "Walter Füssl",
+  "verantwortlich": {
+    "name": "Petra Patricia Kurz",
+    "strasse": "Kellergasse 160",
+    "ort": "2262 Grub an der March"
+  }
+}

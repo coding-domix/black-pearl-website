@@ -1,0 +1,17 @@
+[
+  { "id": "petra", "name": "Petra", "rolle": "Gesang", "foto": "petra", "pos": "50% 30%",
+    "alt": "Petra singt auf der Bühne und hebt dabei einen Arm",
+    "text": "Petra singt bei Black Pearl und ist die Ansprechperson für alle Anfragen zu Auftritten." },
+  { "id": "andi", "name": "Andi", "rolle": "Gesang und Bass", "foto": "andi", "pos": "50% 25%",
+    "alt": "Andi spielt Bass und blickt dabei nach oben",
+    "text": "Andi spielt den Bass und singt – Rhythmus und Gesang aus einer Hand." },
+  { "id": "horst", "name": "Horst", "rolle": "Lead-E-Gitarre", "foto": "horst", "pos": "50% 25%",
+    "alt": "Horst mit Hut und goldener E-Gitarre auf der Bühne",
+    "text": "Horst spielt die Lead-E-Gitarre und ist das älteste Mitglied der Band." },
+  { "id": "norbert", "name": "Norbert", "rolle": "E-Gitarre", "foto": "norbert", "pos": "50% 35%",
+    "alt": "Norbert spielt eine rote E-Gitarre",
+    "text": "Norbert spielt E-Gitarre und sorgt zusammen mit Horst für den Gitarrensound der Band." },
+  { "id": "stefan", "name": "Stefan", "rolle": "Schlagzeug", "foto": "stefan", "pos": "50% 30%",
+    "alt": "Stefan sitzt hinter dem Schlagzeug und lächelt",
+    "text": "Stefan sitzt am Schlagzeug und gibt den Takt vor." }
+]

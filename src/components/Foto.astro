@@ -1,0 +1,13 @@
+---
+import { url } from '../url';
+import fotos from '../data/fotos.json';
+interface Props { name: string; alt: string; sizes?: string; class?: string; loading?: 'lazy' | 'eager'; pos?: string; priority?: boolean; }
+const { name, alt, sizes = '100vw', class: cls = '', loading = 'lazy', pos, priority = false } = Astro.props;
+const f = (fotos as Record<string, { widths: number[]; w: number; h: number }>)[name];
+if (!f) throw new Error(`Foto fehlt: ${name}`);
+const src = url(`/img/fotos/${name}-${f.widths.includes(1280) ? 1280 : f.widths.at(-1)}.webp`);
+const srcset = f.widths.map((w) => `${url(`/img/fotos/${name}-${w}.webp`)} ${w}w`).join(', ');
+---
+<img src={src} srcset={srcset} sizes={sizes} width={f.w} height={f.h} alt={alt} class={cls}
+  loading={priority ? 'eager' : loading} fetchpriority={priority ? 'high' : undefined} decoding="async"
+  style={pos ? `object-position:${pos}` : undefined} />

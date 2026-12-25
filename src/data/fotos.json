@@ -1,0 +1,206 @@
+{
+ "andi": {
+  "widths": [
+   400,
+   640,
+   960,
+   1280
+  ],
+  "ratio": null,
+  "w": 640,
+  "h": 960
+ },
+ "bass-detail": {
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1920
+  ],
+  "ratio": null,
+  "w": 640,
+  "h": 427
+ },
+ "buehne-logo": {
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1920
+  ],
+  "ratio": null,
+  "w": 640,
+  "h": 427
+ },
+ "buehne-nah": {
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1920
+  ],
+  "ratio": null,
+  "w": 640,
+  "h": 427
+ },
+ "buehne-weit": {
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1920
+  ],
+  "ratio": null,
+  "w": 640,
+  "h": 427
+ },
+ "drums-licht": {
+  "widths": [
+   400,
+   640,
+   960,
+   1280
+  ],
+  "ratio": null,
+  "w": 640,
+  "h": 427
+ },
+ "gruppe": {
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1920
+  ],
+  "ratio": null,
+  "w": 640,
+  "h": 427
+ },
+ "horst": {
+  "widths": [
+   400,
+   640,
+   960,
+   1280
+  ],
+  "ratio": null,
+  "w": 640,
+  "h": 960
+ },
+ "horst-hut": {
+  "widths": [
+   400,
+   640,
+   960,
+   1280
+  ],
+  "ratio": null,
+  "w": 640,
+  "h": 427
+ },
+ "norbert": {
+  "widths": [
+   400,
+   640,
+   960,
+   1280
+  ],
+  "ratio": null,
+  "w": 640,
+  "h": 960
+ },
+ "open-air-drums": {
+  "widths": [
+   400,
+   640,
+   960,
+   1280
+  ],
+  "ratio": null,
+  "w": 640,
+  "h": 960
+ },
+ "petra": {
+  "widths": [
+   400,
+   640,
+   960,
+   1280
+  ],
+  "ratio": null,
+  "w": 640,
+  "h": 960
+ },
+ "petra-horst": {
+  "widths": [
+   400,
+   640,
+   960,
+   1280,
+   1920
+  ],
+  "ratio": null,
+  "w": 640,
+  "h": 427
+ },
+ "saloon-bass": {
+  "widths": [
+   400,
+   640,
+   960,
+   1280
+  ],
+  "ratio": null,
+  "w": 640,
+  "h": 427
+ },
+ "saloon-buehne": {
+  "widths": [
+   400,
+   640,
+   960,
+   1280
+  ],
+  "ratio": null,
+  "w": 640,
+  "h": 427
+ },
+ "saal-publikum": {
+  "widths": [
+   400,
+   640,
+   960,
+   1280
+  ],
+  "ratio": null,
+  "w": 640,
+  "h": 427
+ },
+ "saloon-schild": {
+  "widths": [
+   400,
+   640,
+   960,
+   1280
+  ],
+  "ratio": null,
+  "w": 640,
+  "h": 427
+ },
+ "stefan": {
+  "widths": [
+   400,
+   640,
+   960,
+   1280
+  ],
+  "ratio": null,
+  "w": 640,
+  "h": 960
+ }
+}

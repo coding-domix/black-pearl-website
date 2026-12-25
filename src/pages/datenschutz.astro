@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Offen from '../components/Offen.astro';
+import { url } from '../url';
+import site from '../data/site.json';
+---
+<Base title="Datenschutz" description="Datenschutzerklärung der Webseite von Black Pearl.">
+  <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <p class="label"><a href={url('/')} class="link">← Startseite</a></p>
+    <h1 class="h2-giant mt-4 hyphens-auto">Datenschutz</h1>
+    <div class="mt-10 space-y-8">
+      <section>
+        <h2 class="font-display text-2xl uppercase">Verantwortliche/r</h2>
+        <p class="mt-2">{site.verantwortlich.name}, {site.verantwortlich.strasse}, {site.verantwortlich.ort}<br />E-Mail: {site.kontakt.email ? <a class="link" href={`mailto:${site.kontakt.email}`}>{site.kontakt.email}</a> : <Offen label="E-Mail-Adresse" />}</p>
+      </section>
+      <section>
+        <h2 class="font-display text-2xl uppercase">Kein Tracking, keine Cookies</h2>
+        <p class="mt-2">Diese Seite setzt keine Cookies und verwendet keine Analyse-, Werbe- oder Social-Media-Skripte. Schriftarten werden von dieser Seite selbst ausgeliefert, es werden keine Schriften von Drittanbietern nachgeladen.</p>
+      </section>
+      <section>
+        <h2 class="font-display text-2xl uppercase">Hosting und Server-Logs</h2>
+        <p class="mt-2">Beim Aufruf der Seite verarbeitet der Hosting-Anbieter technisch notwendige Daten (z. B. IP-Adresse, Datum und Uhrzeit, aufgerufene Seite), um die Seite auszuliefern und abzusichern (Art. 6 Abs. 1 lit. f DSGVO).</p>
+        <p class="mt-2">Diese Seite wird über GitHub Pages ausgeliefert (GitHub, Inc., USA, ein Unternehmen von Microsoft). Laut GitHub wird beim Besuch einer GitHub-Pages-Seite die IP-Adresse aus Sicherheitsgründen protokolliert und gespeichert. GitHub ist nach dem EU-US Data Privacy Framework zertifiziert. Details stehen in der <a class="link" href="https://docs.github.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GitHub</a>.</p>
+      </section>
+      <section id="youtube">
+        <h2 class="font-display text-2xl uppercase">YouTube-Videos</h2>
+        <p class="mt-2">Videos werden erst nach einem Klick auf den Abspielknopf eingebunden, und zwar über die erweiterte Datenschutz-Domain youtube-nocookie.com. Erst dann wird eine Verbindung zu YouTube (Google) aufgebaut, dabei kann u. a. die IP-Adresse übertragen werden. Ohne Klick findet keine Verbindung statt. Die Links zu Songs und zum YouTube-Kanal öffnen die Seite von YouTube; dort gelten deren Datenschutzbestimmungen.</p>
+      </section>
+      <section>
+        <h2 class="font-display text-2xl uppercase">Kontaktaufnahme</h2>
+        <p class="mt-2">Bei Anfragen per Telefon, WhatsApp, E-Mail oder Facebook werden die von dir mitgeteilten Daten zur Bearbeitung der Anfrage und für den Fall von Anschlussfragen verarbeitet (Art. 6 Abs. 1 lit. b bzw. f DSGVO). Bei WhatsApp und Facebook gelten zusätzlich deren Datenschutzbestimmungen.</p>
+      </section>
+      <section>
+        <h2 class="font-display text-2xl uppercase">Fotos und Namen der Mitglieder</h2>
+        <p class="mt-2">Namen und Fotos der Bandmitglieder werden mit deren Einverständnis veröffentlicht. Die Fotos stammen von {site.bildnachweis}.</p>
+      </section>
+      <section>
+        <h2 class="font-display text-2xl uppercase">Deine Rechte</h2>
+        <p class="mt-2">Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Beschwerden kannst du an die österreichische Datenschutzbehörde richten (<a class="link" href="https://www.dsb.gv.at" target="_blank" rel="noopener noreferrer">dsb.gv.at</a>).</p>
+      </section>
+      <p class="text-sm"><Offen label="Datenschutzerklärung vor Veröffentlichung prüfen (Entwurf)" /></p>
+    </div>
+  </div>
+</Base>

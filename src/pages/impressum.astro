@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Offen from '../components/Offen.astro';
+import { url } from '../url';
+import site from '../data/site.json';
+---
+<Base title="Impressum" description="Impressum und Offenlegung der Webseite von Black Pearl.">
+  <div class="mx-auto max-w-3xl px-4 py-16 sm:px-6">
+    <p class="label"><a href={url('/')} class="link">← Startseite</a></p>
+    <h1 class="h2-giant mt-4 hyphens-auto">Impressum</h1>
+    <div class="mt-10 space-y-8">
+      <section>
+        <h2 class="font-display text-2xl uppercase">Medieninhaber und Verantwortliche/r</h2>
+        <p class="mt-2">{site.verantwortlich.name}<br />{site.verantwortlich.strasse}<br />{site.verantwortlich.ort}</p>
+      </section>
+      <section>
+        <h2 class="font-display text-2xl uppercase">Kontakt</h2>
+        <p class="mt-2">E-Mail: {site.kontakt.email ? <a class="link" href={`mailto:${site.kontakt.email}`}>{site.kontakt.email}</a> : <Offen label="E-Mail-Adresse (Pflichtangabe)" />}</p>
+      </section>
+      <section>
+        <h2 class="font-display text-2xl uppercase">Art und Zweck der Seite</h2>
+        <p class="mt-2">Internetpräsenz der Band Black Pearl (Schletz, Niederösterreich): Vorstellung der Band, ihrer Musik und ihrer Auftritte sowie Kontakt für Buchungsanfragen.</p>
+        <p class="mt-2">Grundlegende Richtung (§ 25 Mediengesetz): Information über die Band Black Pearl, ihre Mitglieder, Musik und Auftritte.</p>
+      </section>
+      <section>
+        <h2 class="font-display text-2xl uppercase">Bildnachweis</h2>
+        <p class="mt-2">Fotos: © {site.bildnachweis}, Fotografie. Verwendung mit Erlaubnis des Fotografen.</p>
+      </section>
+      <section>
+        <h2 class="font-display text-2xl uppercase">Haftung für Links</h2>
+        <p class="mt-2">Diese Seite verlinkt auf Facebook, Instagram, YouTube, WhatsApp und die Seiten von Veranstaltungsorten. Für deren Inhalte sind ausschließlich die jeweiligen Betreiber verantwortlich.</p>
+      </section>
+    </div>
+  </div>
+</Base>

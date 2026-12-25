@@ -1,0 +1,118 @@
+---
+import '../styles/global.css';
+import { url } from '../url';
+import site from '../data/site.json';
+interface Props { title?: string; description?: string; }
+const { title, description = 'Black Pearl ist eine Live-Band aus Schletz (Niederösterreich) mit Rock, Blues Rock, Country Rock und Country. Jetzt für Auftritte anfragen.', } = Astro.props;
+const pageTitle = title ? `${title} – Black Pearl` : 'Black Pearl – Live-Band: Rock, Blues Rock, Country Rock & Country';
+const nav = [['band', 'Band'], ['musik', 'Musik'], ['termine', 'Termine'], ['fotos', 'Fotos'], ['kontakt', 'Kontakt']];
+const live = import.meta.env.PUBLIC_LIVE === '1';
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'MusicGroup', name: 'Black Pearl',
+  genre: site.genres, location: { '@type': 'Place', name: 'Schletz, Niederösterreich' },
+  sameAs: [site.links.facebook, site.links.instagram, site.links.youtube],
+};
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={description} />
+  <meta name="theme-color" content="#4b3527" />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="de_AT" />
+  {!live && <meta name="robots" content="noindex,nofollow" />}
+  <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <slot name="head" />
+</head>
+<body>
+  <a href="#inhalt" class="sr-only-focusable absolute left-2 top-2 z-50 bg-ink px-4 py-2 text-cream">Zum Inhalt springen</a>
+  <header class="on-dark sticky top-0 z-40 border-b-2 border-whiskey/60 bg-leather text-cream">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 sm:px-6">
+      <a href={url('/')} class="logo-link block shrink-0" aria-label="Black Pearl – zur Startseite">
+        <img src={url('/img/logo-weiss-klein.webp')} alt="" width="256" height="185" class="h-12 w-auto" />
+      </a>
+      <nav aria-label="Hauptnavigation" class="ml-auto hidden lg:block">
+        <ul class="flex gap-7">
+          {nav.map(([id, l]) => <li><a href={url(`/#${id}`)} class="label navlink">{l}</a></li>)}
+        </ul>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href={url('/#kontakt')} class="btn btn-gold whitespace-nowrap !px-3 !py-2 !text-xs sm:!px-4 sm:!text-sm">Band anfragen</a>
+        <details class="burger relative lg:hidden">
+          <summary class="btn btn-paper" aria-label="Menü"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+          <nav aria-label="Menü" class="burger-panel">
+            <ul>
+              {nav.map(([id, l], i) => <li style={`--i:${i}`}><a href={url(`/#${id}`)} class="label">{l}</a></li>)}
+            </ul>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main id="inhalt"><slot /></main>
+  <footer class="on-ink bg-ink text-cream">
+    <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
+      <div>
+        <img src={url('/img/logo-weiss-klein.webp')} alt="Black Pearl" width="256" height="185" class="h-20 w-auto" loading="lazy" />
+        <p class="mt-4 max-w-xs">Live-Band aus Schletz, Niederösterreich. Rock, Blues Rock, Country Rock und Country.</p>
+      </div>
+      <div>
+        <h2 class="label">Folgen</h2>
+        <ul class="mt-3 space-y-2">
+          <li><a class="link" href={site.links.facebook} target="_blank" rel="noopener noreferrer">Facebook <span class="sr-only">(öffnet in neuem Tab)</span></a></li>
+          <li><a class="link" href={site.links.instagram} target="_blank" rel="noopener noreferrer">Instagram <span class="sr-only">(öffnet in neuem Tab)</span></a></li>
+          <li><a class="link" href={site.links.youtube} target="_blank" rel="noopener noreferrer">YouTube <span class="sr-only">(öffnet in neuem Tab)</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="label">Rechtliches</h2>
+        <ul class="mt-3 space-y-2">
+          <li><a class="link" href={url('/impressum/')}>Impressum</a></li>
+          <li><a class="link" href={url('/datenschutz/')}>Datenschutz</a></li>
+        </ul>
+        <p class="mt-6 text-sm">Bildnachweis: Fotos © {site.bildnachweis}, Fotografie. Verwendung mit Erlaubnis.</p>
+      </div>
+    </div>
+    <p class="border-t border-cream/30 px-4 py-4 text-center text-sm">© {new Date().getFullYear()} Black Pearl</p>
+  </footer>
+  <script>
+    const menu = document.querySelector<HTMLDetailsElement>('details.burger');
+    if (menu) {
+      menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) menu.open = false; });
+      document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) menu.open = false; });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')?.focus(); } });
+    }
+    // Alle übrigen Bilder laden, sobald die Seite steht. Dann sind sie beim Scrollen schon da.
+    // Bei Datensparmodus oder sehr langsamem Netz bleibt es beim Laden nach Bedarf.
+    const net = (navigator as any).connection;
+    if (!net?.saveData && !/2g/.test(net?.effectiveType || '')) {
+      const preload = () => document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; });
+      const later = () => ('requestIdleCallback' in window ? requestIdleCallback(preload, { timeout: 1500 }) : setTimeout(preload, 300));
+      if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
+    }
+    // Einblenden beim Scrollen. Ohne JavaScript oder bei reduzierter Bewegung bleibt alles sichtbar.
+    const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const io = new IntersectionObserver((entries) => {
+        let n = 0;
+        entries.forEach((x) => {
+          if (!x.isIntersecting) return;
+          const el = x.target as HTMLElement;
+          el.style.animationDelay = `${Math.min(n++, 4) * 40}ms`;
+          el.classList.replace('wait', 'in');
+          el.addEventListener('animationend', () => { el.classList.remove('in'); el.style.animationDelay = ''; }, { once: true });
+          io.unobserve(el);
+        });
+      }, { rootMargin: '0px 0px 40px 0px' });
+      els.forEach((el) => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('wait'); io.observe(el); } });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+---
+// Markiert unbekannte Angaben. In der Vorschau gelb sichtbar, beim Live-Build (PUBLIC_LIVE=1) bricht der Build ab.
+const { label } = Astro.props as { label: string };
+if (import.meta.env.PUBLIC_LIVE === '1') throw new Error(`OFFEN: ${label}`);
+---
+<mark class="offen">OFFEN: {label}</mark>

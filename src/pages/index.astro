@@ -1,0 +1,258 @@
+---
+import Base from '../layouts/Base.astro';
+import Foto from '../components/Foto.astro';
+import Offen from '../components/Offen.astro';
+import { url } from '../url';
+import site from '../data/site.json';
+import genres from '../data/genres.json';
+import mitglieder from '../data/mitglieder.json';
+import termine from '../data/termine.json';
+import videos from '../data/videos.json';
+import repertoire from '../data/repertoire.json';
+import auftritte from '../data/auftritte.json';
+import galerie from '../data/galerie.json';
+import fotos from '../data/fotos.json';
+
+const k = site.kontakt;
+const fmt = (d: string) => new Date(d).toLocaleDateString('de-AT', { weekday: 'short', day: '2-digit', month: 'long', year: 'numeric' });
+const tel = k.telefon ? k.telefon.replace(/[^+\d]/g, '') : null;
+const wa = tel ? tel.replace(/[^\d]/g, '') : null; // gleiche Nummer für Anruf und WhatsApp
+const big = (n: string) => url(`/img/fotos/${n}-${Math.max(...(fotos as any)[n].widths)}.webp`);
+const mid = (n: string) => url(`/img/fotos/${n}-${(fotos as any)[n].widths.includes(1280) ? 1280 : Math.max(...(fotos as any)[n].widths)}.webp`);
+const ratio = (n: string) => ((fotos as any)[n].w / (fotos as any)[n].h).toFixed(3);
+---
+<Base>
+  <!-- HERO -->
+  <section class="on-dark leather-bg relative text-center text-cream">
+    <div class="mx-auto max-w-5xl px-4 pt-12 sm:px-6 sm:pt-16">
+      <p class="label rise" style="--i:0">Rock · Blues Rock · Country Rock · Country</p>
+      <h1 class="rise m-0 mt-6" style="--i:1">
+        <img src={url('/img/logo-weiss.webp')} alt="Black Pearl" width="1350" height="973" class="mx-auto h-auto w-[min(78%,30rem,62vh)]" fetchpriority="high" />
+      </h1>
+      <p class="rise mx-auto mt-6 max-w-xl font-display text-xl leading-snug sm:text-2xl" style="--i:2">Fünf Musiker aus Schletz. Live auf Bühne, Fest und im Lokal.</p>
+      <div class="rise mt-8 flex flex-wrap justify-center gap-4" style="--i:3">
+        <a href="#kontakt" class="btn btn-gold">Band anfragen</a>
+        <a href="#video" class="btn btn-paper">Reinhören</a>
+      </div>
+    </div>
+    <div class="relative z-10 mx-auto -mb-24 mt-12 flex max-w-5xl items-start justify-center gap-3 px-3 sm:gap-8 sm:px-6">
+      {[
+        { foto: 'gruppe', text: 'Auf der Bühne', alt: 'Alle fünf Mitglieder von Black Pearl verbeugen sich auf der Bühne', r: -4, y: '0.9rem' },
+        { foto: 'saloon-buehne', text: 'Live im Saloon', alt: 'Black Pearl auf der Bühne im holzvertäfelten Saloon', r: 2.5, y: '0rem' },
+        { foto: 'petra-horst', text: 'Petra und Horst', alt: 'Petra mit erhobenem Arm am Mikrofon, daneben Horst an der Gitarre', r: -2.5, y: '1.5rem' },
+      ].map((h, i) => (
+        <figure class="print tape drop m-0 w-1/3 max-w-[20rem] !p-1.5 sm:!p-2.5" style={`--r:${h.r}deg;--y:${h.y};--i:${i}`}>
+          <Foto name={h.foto} alt={h.alt} sizes="(min-width:1024px) 320px, 33vw" class="aspect-[4/3] object-cover" priority />
+          <figcaption class="mt-2 hidden text-left text-sm sm:block">{h.text}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <!-- BAND -->
+  <section id="band" class="on-dark bg-taupe pb-20 pt-44 text-cream sm:pt-48">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <p class="label">Nº 01 · Besetzung</p>
+      <h2 class="h2-giant mt-2 text-cream" data-reveal>Die Band</h2>
+      <ul class="mt-14 flex flex-wrap justify-center gap-x-10 gap-y-14">
+        {mitglieder.map((m, i) => (
+          <li data-reveal class="print tape lift w-full sm:w-[calc(50%-1.25rem)] lg:w-[calc(33.333%-1.7rem)]" style={`--r:${[-2, 1.5, -1, 2, -1.5][i]}deg;--tr:${[-4, 5, -6, 3, -3][i]}deg`}>
+            <Foto name={m.foto} alt={m.alt} sizes="(min-width:1024px) 30vw, (min-width:640px) 45vw, 90vw" pos={m.pos} class="aspect-[4/5] object-cover" />
+            <div class="mt-4 px-1">
+              <p class="label inline-block bg-ink px-2 py-1 text-cream">{m.rolle}</p>
+              <h3 class="mt-3 font-display text-4xl leading-none">{m.name}</h3>
+              <p class="mt-3">{m.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- MUSIK -->
+  <section id="musik" class="bg-paper py-20 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <p class="label">Nº 02 · Musik</p>
+      <h2 class="h2-giant mt-2" data-reveal>Unser Sound</h2>
+      <p class="mt-6 max-w-2xl text-lg">
+        Black Pearl spielt live Rock, Blues Rock, Country Rock und Country. Zwei Stimmen, zwei E-Gitarren, Bass und Schlagzeug – so sind wir auf der Bühne zu fünft unterwegs.
+      </p>
+      <ul class="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        {genres.map((g, i) => (
+          <li class="stamp lift" data-reveal style={`--r:${[-1.2, .8, -.6, 1][i % 4]}deg`}>
+            <p class="label">Nº {String(i + 1).padStart(2, '0')}</p>
+            <h3 class="mt-2 font-display text-3xl uppercase leading-none">{g.name}</h3>
+            <p class="mt-3">{g.text}</p>
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-20 grid gap-14 lg:grid-cols-2">
+        {repertoire.length > 0 && (
+          <div>
+            <h3 class="font-display text-3xl uppercase">Aus dem Repertoire</h3>
+            <p class="mt-3">Eine Auswahl vom Auftritt bei den Laa'er Wies'n am 8. Juli 2023, zu hören auf YouTube:</p>
+            <ul class="mt-5 border-t-2 border-ink">
+              {repertoire.map((t) => (
+                <li class="border-b-2 border-ink">
+                  <a class="song" href={`https://www.youtube.com/watch?v=${t.youtube}`} target="_blank" rel="noopener noreferrer">
+                    <span>{t.titel}</span><span aria-hidden="true">↗</span><span class="sr-only">(öffnet YouTube in neuem Tab)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <div id="video">
+          <h3 class="font-display text-3xl uppercase">Reinhören</h3>
+          {videos.map((v) => (
+            <div class="mt-5">
+              <div class="video">
+                <Foto name={v.bild} alt="" sizes="(min-width:1024px) 45vw, 95vw" />
+                <button type="button" class="yt" data-yt={v.id} data-title={v.titel} aria-label={`Video abspielen: ${v.titel}`} aria-describedby="yt-hinweis">
+                  <span class="play" aria-hidden="true"></span>
+                </button>
+              </div>
+              <p class="mt-4 font-bold">{v.titel}</p>
+            </div>
+          ))}
+          <p id="yt-hinweis" class="mt-1 text-sm">Abspielen lädt YouTube und überträgt Daten an Google. <a class="link" href={url('/datenschutz/#youtube')}>Datenschutz</a></p>
+          <p class="mt-6"><a class="btn btn-ink" href={site.links.youtube} target="_blank" rel="noopener noreferrer">Alle Videos <span class="sr-only">auf YouTube (öffnet in neuem Tab)</span></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERMINE -->
+  <section id="termine" class="bg-paper-dark py-20 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <p class="label">Nº 03 · Termine</p>
+      <h2 class="h2-giant mt-2" data-reveal>Auftritte</h2>
+      <div class="mt-12 grid gap-12 lg:grid-cols-2">
+        <div>
+          <h3 class="font-display text-3xl uppercase">Nächste Termine</h3>
+          {termine.length > 0 ? (
+            <ul class="mt-6 space-y-6">
+              {termine.map((t: any) => (
+                <li class="print [--r:0deg]">
+                  <p class="label">{fmt(t.datum)}{t.uhrzeit ? ` · ${t.uhrzeit} Uhr` : ''}</p>
+                  <p class="mt-1 font-display text-2xl">{t.titel}</p>
+                  <p>{t.ort}</p>
+                  {t.link ? <p class="mt-2"><a class="link" href={t.link} target="_blank" rel="noopener noreferrer">Mehr Infos <span class="sr-only">(öffnet in neuem Tab)</span></a></p> : null}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <div class="print tape lift mt-6 [--r:-1deg]" data-reveal>
+              <p class="font-display text-3xl uppercase">Termine folgen</p>
+              <p class="mt-3">Aktuell sind noch keine Auftritte eingetragen. Fest eingeplant ist {auftritte.geplant[0].titel} ({auftritte.geplant[0].wann}), den genauen Termin gibt es hier, sobald er feststeht.</p>
+              <p class="mt-3">Außerdem planen wir weitere Auftritte im Saloon (Donau Zentrum) und im Kumst (Strasshof).</p>
+            </div>
+          )}
+          <p class="mt-6">Auftritt für eine Veranstaltung gesucht? <a class="link font-bold" href="#kontakt">Zur Anfrage</a></p>
+        </div>
+        <div>
+          <h3 class="font-display text-3xl uppercase">Hier haben wir gespielt</h3>
+          <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+            {auftritte.bisher.map((b) => (
+              <li class="lift border-2 border-ink bg-cream" data-reveal>
+                <a class="ort block h-full p-4" href={b.url} target="_blank" rel="noopener noreferrer">
+                  <span class="block font-display text-xl uppercase leading-tight">{b.ort} <span aria-hidden="true">↗</span></span>
+                  <span class="block text-sm">{b.detail}</span>
+                  <span class="sr-only">(öffnet in neuem Tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOTOS -->
+  <section id="fotos" class="on-dark bg-ink py-20 text-cream sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <p class="label">Nº 04 · Fotos</p>
+      <h2 class="h2-giant mt-2 text-whiskey" data-reveal>Bühne frei</h2>
+      <ul class="mosaic mt-12">
+        {galerie.map((g) => (
+          <li style={`--a:${ratio(g.foto)}`}>
+            <button type="button" class="gal" data-src={big(g.foto)} data-mid={mid(g.foto)} data-alt={g.alt} aria-label={`Foto vergrößern: ${g.alt}`}>
+              <Foto name={g.foto} alt="" sizes={`(min-width:768px) ${Math.round(Number(ratio(g.foto)) * 300)}px, ${Math.round(Number(ratio(g.foto)) * 180)}px`} />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-8 text-sm">Fotos: © {site.bildnachweis}, Fotografie. Verwendung mit Erlaubnis des Fotografen.</p>
+    </div>
+  </section>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Fotoansicht">
+    <div class="lightbox-inner">
+      <img id="lb-img" src="" alt="" />
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button type="button" class="btn btn-paper !py-2" id="lb-prev">← Zurück</button>
+        <button type="button" class="btn btn-paper !py-2" id="lb-next">Weiter →</button>
+        <button type="button" class="btn btn-ink !border-cream !py-2 !shadow-none" id="lb-close">Schließen</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- KONTAKT -->
+  <section id="kontakt" class="on-dark leather-bg py-20 text-cream sm:py-24">
+    <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-2">
+      <div>
+        <p class="label">Nº 05 · Booking</p>
+        <h2 class="h2-giant mt-2 text-cream" data-reveal>Band anfragen</h2>
+        <p class="mt-6 max-w-lg text-lg font-bold">
+          Für Auftritte und Veranstaltungen: Anfragen gehen per Anruf, WhatsApp, E-Mail oder Facebook. Ansprechperson für Buchungen ist Petra.
+        </p>
+      </div>
+      <div class="print tape [--r:1.2deg]" data-reveal>
+        <p class="label">Ansprechperson</p>
+        <p class="mt-1 font-display text-4xl leading-none">{k.person}</p>
+        <p>{k.rolle}</p>
+        <ul class="mt-6 flex flex-col gap-4">
+          <li>{tel ? <a class="btn btn-ink w-full justify-center" href={`tel:${tel}`}>Anrufen: {k.telefon}</a> : <Offen label="Telefonnummer von Petra" />}</li>
+          <li>{wa ? <a class="btn btn-ink w-full justify-center" href={`https://wa.me/${wa}`} target="_blank" rel="noopener noreferrer">WhatsApp schreiben <span class="sr-only">(öffnet in neuem Tab)</span></a> : <Offen label="WhatsApp (gleiche Nummer)" />}</li>
+          <li>{k.email ? <a class="btn btn-paper w-full justify-center break-all" href={`mailto:${k.email}`}>{k.email}</a> : <Offen label="Band-E-Mail (kommt mit der Domain)" />}</li>
+          <li><a class="btn btn-gold w-full justify-center" href={site.links.facebook} target="_blank" rel="noopener noreferrer">Facebook <span class="sr-only">(öffnet in neuem Tab)</span></a></li>
+        </ul>
+        <p class="mt-6 text-sm">Nützlich für die Anfrage: Datum, Ort, Anlass und Spielzeit.</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Lightbox
+    const dlg = document.getElementById('lightbox') as HTMLDialogElement | null;
+    const btns = Array.from(document.querySelectorAll<HTMLButtonElement>('button.gal'));
+    const img = document.getElementById('lb-img') as HTMLImageElement | null;
+    let idx = 0;
+    // Am Handy reicht die 1280er-Version; Nachbarbilder werden schon vorab geholt.
+    const src = (i: number) => { const d = btns[(i + btns.length) % btns.length].dataset; return (innerWidth * devicePixelRatio > 1400 ? d.src : d.mid) || ''; };
+    const show = (i: number) => {
+      if (!img) return;
+      idx = (i + btns.length) % btns.length;
+      img.src = src(idx); img.alt = btns[idx].dataset.alt || '';
+      new Image().src = src(idx + 1); new Image().src = src(idx - 1);
+    };
+    btns.forEach((b, i) => b.addEventListener('click', () => { show(i); dlg?.showModal(); }));
+    document.getElementById('lb-prev')?.addEventListener('click', () => show(idx - 1));
+    document.getElementById('lb-next')?.addEventListener('click', () => show(idx + 1));
+    document.getElementById('lb-close')?.addEventListener('click', () => dlg?.close());
+    dlg?.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
+    dlg?.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    // YouTube erst nach Klick laden (youtube-nocookie)
+    document.querySelectorAll<HTMLButtonElement>('button.yt').forEach((b) => b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.title = b.dataset.title || 'YouTube-Video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      // YouTube verlangt einen Referer, sonst "Fehler 153". Nur die Domain wird gesendet.
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt || '')}?autoplay=1&rel=0`;
+      b.parentElement!.replaceChildren(f); f.focus();
+    }));
+  </script>
+</Base>

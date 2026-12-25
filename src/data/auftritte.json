@@ -1,0 +1,36 @@
+{
+  "geplant": [
+    {
+      "titel": "Sommerszene Gänserndorf",
+      "wann": "Sommer 2027",
+      "hinweis": "Termin folgt"
+    }
+  ],
+  "bisher": [
+    {
+      "ort": "Saloon",
+      "detail": "Donau Zentrum",
+      "url": "https://www.saloon.co.at/"
+    },
+    {
+      "ort": "Kumst",
+      "detail": "Strasshof",
+      "url": "https://www.kumst.at/"
+    },
+    {
+      "ort": "Laaer Wiesn",
+      "detail": "Laa an der Thaya",
+      "url": "https://www.laa.at/Laaer_Wiesn"
+    },
+    {
+      "ort": "Bahnstraße Gänserndorf",
+      "detail": "bei Tommy's Imbiss",
+      "url": "https://tommys-imbissstube.eatbu.com/?lang=de"
+    },
+    {
+      "ort": "Parkbad",
+      "detail": "Schönkirchen-Reyersdorf",
+      "url": "https://www.schoenkirchen-reyersdorf.gv.at/Freizeit_Vereine/Freizeit_Gastronomie/Parkbad"
+    }
+  ]
+}
