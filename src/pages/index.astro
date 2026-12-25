@@ -130,7 +130,7 @@ const ratio = (n: string) => ((fotos as any)[n].w / (fotos as any)[n].h).toFixed
       <h2 class="h2-giant mt-2" data-reveal>Auftritte</h2>
       <div class="mt-12 grid gap-12 lg:grid-cols-2">
         <div>
-          <h3 class="font-display text-3xl uppercase">Nächste Termine</h3>
+          {termine.length > 0 && <h3 class="font-display text-3xl uppercase">Nächste Termine</h3>}
           {termine.length > 0 ? (
             <ul class="mt-6 space-y-6">
               {termine.map((t: any) => (
@@ -144,7 +144,7 @@ const ratio = (n: string) => ((fotos as any)[n].w / (fotos as any)[n].h).toFixed
             </ul>
           ) : (
             <div class="print tape lift mt-6 [--r:-1deg]" data-reveal>
-              <p class="font-display text-3xl uppercase">Termine folgen</p>
+              <h3 class="font-display text-3xl uppercase">Nächste Termine</h3>
               <p class="mt-3">Aktuell sind noch keine Auftritte eingetragen. Fest eingeplant ist {auftritte.geplant[0].titel} ({auftritte.geplant[0].wann}), den genauen Termin gibt es hier, sobald er feststeht.</p>
               <p class="mt-3">Außerdem planen wir weitere Auftritte im Saloon (Donau Zentrum) und im Kumst (Strasshof).</p>
             </div>
@@ -176,9 +176,9 @@ const ratio = (n: string) => ((fotos as any)[n].w / (fotos as any)[n].h).toFixed
       <h2 class="h2-giant mt-2 text-whiskey" data-reveal>Bühne frei</h2>
       <ul class="mosaic mt-12">
         {galerie.map((g) => (
-          <li style={`--a:${ratio(g.foto)}`}>
+          <li style={`--a:${ratio(g.foto)}`} class:list={{ breit: g.breit, hoch: Number(ratio(g.foto)) < 1 }}>
             <button type="button" class="gal" data-src={big(g.foto)} data-mid={mid(g.foto)} data-alt={g.alt} aria-label={`Foto vergrößern: ${g.alt}`}>
-              <Foto name={g.foto} alt="" sizes={`(min-width:768px) ${Math.round(Number(ratio(g.foto)) * 300)}px, ${Math.round(Number(ratio(g.foto)) * 180)}px`} />
+              <Foto name={g.foto} alt="" pos={g.pos} sizes={`(min-width:1024px) ${Math.round(Number(ratio(g.foto)) * 300)}px, ${g.breit ? '100vw' : '50vw'}`} />
             </button>
           </li>
         ))}

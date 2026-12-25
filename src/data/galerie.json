@@ -1,50 +1,56 @@
 [
  {
+  "foto": "petra-horst",
+  "alt": "Petra mit erhobenem Arm am Mikrofon, daneben Horst mit Hut an der Gitarre",
+  "breit": true
+ },
+ {
   "foto": "buehne-weit",
   "alt": "Black Pearl auf der Bühne im Scheinwerferlicht"
- },
- {
-  "foto": "saloon-buehne",
-  "alt": "Black Pearl live im holzvertäfelten Saloon"
- },
- {
-  "foto": "petra-horst",
-  "alt": "Petra mit erhobenem Arm am Mikrofon, daneben Horst mit Hut an der Gitarre"
  },
  {
   "foto": "bass-detail",
   "alt": "Bass in Nahaufnahme, im Hintergrund das Schlagzeug"
  },
  {
-  "foto": "drums-licht",
-  "alt": "Schlagzeug im violetten Bühnenlicht"
+  "foto": "open-air-drums",
+  "alt": "Open-Air-Auftritt: Schlagzeuger mit Kopfhörern und Gitarrist unter Bäumen",
+  "pos": "50% 20%"
+ },
+ {
+  "foto": "buehne-nah",
+  "alt": "E-Gitarrist im Bühnenlicht, im Hintergrund Gesang",
+  "pos": "50% 10%"
+ },
+ {
+  "foto": "horst-hut",
+  "alt": "Gitarrist mit Hut im violetten Licht, Nahaufnahme",
+  "pos": "50% 10%"
+ },
+ {
+  "foto": "saloon-buehne",
+  "alt": "Black Pearl live im holzvertäfelten Saloon",
+  "breit": true
  },
  {
   "foto": "saloon-schild",
   "alt": "Saloon-Schild im warmen Licht, im Hintergrund die Band"
  },
  {
-  "foto": "buehne-nah",
-  "alt": "E-Gitarrist im Bühnenlicht, im Hintergrund Gesang"
+  "foto": "saloon-bass",
+  "alt": "Bassist im Saloon vor einer Wand voller Nummerntafeln"
+ },
+ {
+  "foto": "drums-licht",
+  "alt": "Schlagzeug im violetten Bühnenlicht"
  },
  {
   "foto": "saal-publikum",
   "alt": "Publikum im Saal vor farbig beleuchteten Vorhängen"
  },
  {
-  "foto": "open-air-drums",
-  "alt": "Open-Air-Auftritt: Schlagzeuger mit Kopfhörern und Gitarrist unter Bäumen"
- },
- {
-  "foto": "saloon-bass",
-  "alt": "Bassist im Saloon vor einer Wand voller Nummerntafeln"
- },
- {
-  "foto": "horst-hut",
-  "alt": "Gitarrist mit Hut im violetten Licht, Nahaufnahme"
- },
- {
   "foto": "buehne-logo",
-  "alt": "Bühne mit großem Black-Pearl-Logo, Gesang im violetten Licht"
+  "alt": "Bühne mit großem Black-Pearl-Logo, Gesang im violetten Licht",
+  "breit": true
  }
 ]

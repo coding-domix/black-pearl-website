@@ -58,8 +58,8 @@ const jsonLd = {
   </header>
   <main id="inhalt"><slot /></main>
   <footer class="on-ink bg-ink text-cream">
-    <div class="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-3">
-      <div>
+    <div class="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-10 px-4 py-14 sm:px-6 md:grid-cols-3 md:gap-x-10">
+      <div class="col-span-2 md:col-span-1">
         <img src={url('/img/logo-weiss-klein.webp')} alt="Black Pearl" width="256" height="185" class="h-20 w-auto" loading="lazy" />
         <p class="mt-4 max-w-xs">Live-Band aus Schletz, Niederösterreich. Rock, Blues Rock, Country Rock und Country.</p>
       </div>
@@ -77,17 +77,33 @@ const jsonLd = {
           <li><a class="link" href={url('/impressum/')}>Impressum</a></li>
           <li><a class="link" href={url('/datenschutz/')}>Datenschutz</a></li>
         </ul>
-        <p class="mt-6 text-sm">Bildnachweis: Fotos © {site.bildnachweis}, Fotografie. Verwendung mit Erlaubnis.</p>
       </div>
+      <p class="col-span-2 text-sm md:col-span-3">Bildnachweis: Fotos © {site.bildnachweis}, Fotografie. Verwendung mit Erlaubnis.</p>
     </div>
     <p class="border-t border-cream/30 px-4 py-4 text-center text-sm">© {new Date().getFullYear()} Black Pearl</p>
   </footer>
   <script>
     const menu = document.querySelector<HTMLDetailsElement>('details.burger');
     if (menu) {
-      menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) menu.open = false; });
-      document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) menu.open = false; });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')?.focus(); } });
+      const summary = menu.querySelector('summary')!;
+      let timer = 0;
+      const finish = () => { clearTimeout(timer); menu.open = false; menu.classList.remove('closing'); };
+      // Erst ausblenden, dann <details> wirklich schließen.
+      const close = () => {
+        if (!menu.open || menu.classList.contains('closing')) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
+        menu.classList.add('closing');
+        timer = window.setTimeout(finish, 220);
+      };
+      summary.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (menu.classList.contains('closing')) { clearTimeout(timer); menu.classList.remove('closing'); }
+        else if (menu.open) close();
+        else menu.open = true;
+      });
+      menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) close(); });
+      document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) close(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { close(); summary.focus(); } });
     }
     // Alle übrigen Bilder laden, sobald die Seite steht. Dann sind sie beim Scrollen schon da.
     // Bei Datensparmodus oder sehr langsamem Netz bleibt es beim Laden nach Bedarf.

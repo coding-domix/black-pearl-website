@@ -19,7 +19,7 @@ Astro + Tailwind, statisch, GitHub Pages. Privates Projekt. Antworten auf Deutsc
 | Video | `videos.json` | `{"id":"VIDEO_ID","titel":"…","bild":"foto-name"}` |
 | Telefon, E-Mail | `site.json` | Telefon `+43 …`; WhatsApp nutzt dieselbe Nummer. Adressen auf `@blackpearl-band.at`: `kontakt.email` = Booking, `verantwortlich.email` = Impressum, `datenschutzEmail` = Datenschutz (Domain und Postfächer noch einzurichten) |
 | Bandmitglieder, Genres | `mitglieder.json`, `genres.json` | |
-| Galerie | `galerie.json` + `fotos.json` | Bilder als `public/img/fotos/<name>-400|640|960|1280.webp` (WebP, Qualität ca. 76), Breiten in `fotos.json` |
+| Galerie | `galerie.json` + `fotos.json` | Am Handy: `"breit": true` = ganze Zeile, `pos` = Bildausschnitt. Halbe Kacheln paarweise halten, sonst bleibt ein Loch. Bilder als `public/img/fotos/<name>-400|640|960|1280.webp` (WebP, Qualität ca. 76), Breiten in `fotos.json` |
 
 Impressum/Datenschutz: `src/pages/`.
 
