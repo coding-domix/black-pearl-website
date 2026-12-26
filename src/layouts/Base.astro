@@ -66,16 +66,16 @@ const jsonLd = {
       <div>
         <h2 class="label">Folgen</h2>
         <ul class="mt-3 space-y-2">
-          <li><a class="link" href={site.links.facebook} target="_blank" rel="noopener noreferrer">Facebook <span class="sr-only">(öffnet in neuem Tab)</span></a></li>
-          <li><a class="link" href={site.links.instagram} target="_blank" rel="noopener noreferrer">Instagram <span class="sr-only">(öffnet in neuem Tab)</span></a></li>
-          <li><a class="link" href={site.links.youtube} target="_blank" rel="noopener noreferrer">YouTube <span class="sr-only">(öffnet in neuem Tab)</span></a></li>
+          <li><a class="flink" href={site.links.facebook} target="_blank" rel="noopener noreferrer"><span class="flink-text">Facebook</span><span class="flink-arrow" aria-hidden="true">↗</span> <span class="sr-only">(öffnet in neuem Tab)</span></a></li>
+          <li><a class="flink" href={site.links.instagram} target="_blank" rel="noopener noreferrer"><span class="flink-text">Instagram</span><span class="flink-arrow" aria-hidden="true">↗</span> <span class="sr-only">(öffnet in neuem Tab)</span></a></li>
+          <li><a class="flink" href={site.links.youtube} target="_blank" rel="noopener noreferrer"><span class="flink-text">YouTube</span><span class="flink-arrow" aria-hidden="true">↗</span> <span class="sr-only">(öffnet in neuem Tab)</span></a></li>
         </ul>
       </div>
       <div>
         <h2 class="label">Rechtliches</h2>
         <ul class="mt-3 space-y-2">
-          <li><a class="link" href={url('/impressum/')}>Impressum</a></li>
-          <li><a class="link" href={url('/datenschutz/')}>Datenschutz</a></li>
+          <li><a class="flink" href={url('/impressum/')}><span class="flink-text">Impressum</span><span class="flink-arrow" aria-hidden="true">→</span></a></li>
+          <li><a class="flink" href={url('/datenschutz/')}><span class="flink-text">Datenschutz</span><span class="flink-arrow" aria-hidden="true">→</span></a></li>
         </ul>
       </div>
       <p class="col-span-2 text-sm md:col-span-3">Bildnachweis: Fotos © {site.bildnachweis}, Fotografie. Verwendung mit Erlaubnis.</p>

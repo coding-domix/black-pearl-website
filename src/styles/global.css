@@ -61,6 +61,20 @@ dialog.lightbox::backdrop { background: rgba(10, 7, 5, .94); }
 /* Navigation */
 .navlink { display: block; padding: .5rem 0; background: linear-gradient(var(--color-whiskey), var(--color-whiskey)) left bottom / 0 2px no-repeat; transition: background-size .3s ease; }
 .navlink:hover { background-size: 100% 2px; }
+/* Footer-Links: goldene Linie wischt ein, Pfeil gleitet nach */
+.flink { display: inline-flex; align-items: baseline; gap: .4rem; }
+.flink-text { position: relative; }
+.flink-text::before, .flink-text::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: currentColor; }
+.flink-text::before { opacity: .35; }
+.flink-text::after { transform: scaleX(0); transform-origin: right; }
+.flink-arrow { opacity: 0; transform: translateX(-.4rem); }
+.flink:hover, .flink:focus-visible { color: var(--color-gold, #d4a05a); }
+.flink:hover .flink-text::after, .flink:focus-visible .flink-text::after { transform: scaleX(1); transform-origin: left; }
+.flink:hover .flink-arrow, .flink:focus-visible .flink-arrow { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .flink-text::after { transition: transform .25s ease-out; }
+  .flink-arrow { transition: opacity .2s, transform .25s ease-out; }
+}
 .logo-link img { transition: transform .35s ease; }
 .logo-link:hover img { transform: rotate(-4deg) scale(1.05); }
 .burger summary { list-style: none; cursor: pointer; padding: .5rem .65rem; min-height: 2.75rem; }
